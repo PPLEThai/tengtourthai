@@ -42,7 +42,7 @@
         <img 
           :src="getLocalImageUrl(mp.img)" 
           :alt="mp.fullname" 
-          class="w-28 h-28 rounded-full object-cover border-4 border-[#001a2c] mb-4 shadow"
+          class="w-28 h-28 rounded-full object-contain border-4 border-[#001a2c] mb-4 shadow"
           loading="lazy"
           @error="handleImageError"
         />
