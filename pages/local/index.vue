@@ -120,6 +120,8 @@ const normalizeText = (value: unknown) => (typeof value === 'string' ? value.tri
 const provinceFromStatus = (status: unknown) => {
   const t = normalizeText(status);
   if (!t) return '';
+  // สมาชิกสภากรุงเทพมหานคร (สก.) มี status เป็น "ส.ก. เขต..." จัดให้เป็นกรุงเทพมหานคร
+  if (/^ส\.?ก\.?(\s|$)/.test(t)) return 'กรุงเทพมหานคร';
   return t.split(/\s+/)[0] ?? '';
 };
 
