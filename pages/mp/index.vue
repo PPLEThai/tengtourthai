@@ -64,7 +64,7 @@
           <!-- Image -->
           <div class="relative overflow-hidden bg-gradient-to-b from-[#ff6b15] via-[#ff9a3d] to-[#0A2940]" style="aspect-ratio: 3/4;">
             <img
-              :src="getLocalImageUrl(mp.img)"
+              :src="mpThumbnailUrl(mp.img)"
               :alt="mp.fullname"
               class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
               loading="lazy"
@@ -126,6 +126,7 @@
 <script setup lang="ts">
 import { ref, computed, watch } from 'vue';
 import { useMPData, type MPItem } from '@/composables/useMPData';
+import { mpThumbnailUrl } from '@/utils/imgproxyUrl';
 
 definePageMeta({ layout: 'mp' })
 
@@ -149,11 +150,6 @@ const selectedProvince = ref('');
 watch(selectedType, (newType) => {
   if (newType !== 'เขต') selectedProvince.value = '';
 });
-
-const getLocalImageUrl = (img: string) => {
-  // return img;
-  return `https://img.pplethai.org/unsafe/rs:fit:800:8000:1/plain/${img}`;
-};
 
 const handleImageError = (e: Event) => {
   const target = e.target as HTMLImageElement;

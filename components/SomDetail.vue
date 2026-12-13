@@ -53,7 +53,7 @@
                 <div v-for="(item, index) in displayedItems" :key="index"
                     class="bg-card border border-border shadow-md rounded-md p-4 mb-4 flex flex-row">
                     <div v-if="item.images && item.images.length > 0" class="w-1/4">
-                        <img :src="'https://img.pplethai.org/unsafe/rs:fit:1000:1000:1/plain/' + encodeURIComponent(item.images[0])"
+                        <img :src="activityImageUrl(item.images[0])"
                             alt="activity image" class="w-full h-auto rounded-md">
                     </div>
                     <div class="w-3/4 pl-4">
@@ -201,6 +201,7 @@
 import type { PropType } from 'vue';
 import type { KaitomItem } from "@/composables/useKaitomData";
 import { ref, computed } from 'vue';
+import { toImgproxyUrl } from '@/utils/imgproxyUrl';
 
 interface ExtendedKaitomItem extends KaitomItem {
     role: 'mp' | 'province' | 'local';
@@ -212,6 +213,9 @@ const props = defineProps({
         required: true
     }
 });
+
+const activityImageUrl = (imageUrl: string) =>
+    toImgproxyUrl(imageUrl, 'https://img.pplethai.org/unsafe/rs:fit:1000:1000:1/plain/', true);
 
 const currentTab = ref('activities');
 const leaderboardSubTab = ref('mp');

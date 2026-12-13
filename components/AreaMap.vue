@@ -19,6 +19,7 @@ import { defineComponent, ref, onMounted, onUnmounted, watch } from 'vue';
 import maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import type { AreaData, FieldworkData } from '@/services/areaService';
+import { toImgproxyUrl } from '@/utils/imgproxyUrl';
 
 export default defineComponent({
   name: 'AreaMap',
@@ -35,6 +36,12 @@ export default defineComponent({
   setup(props) {
     const mapContainer = ref<HTMLElement | null>(null);
     let map: maplibregl.Map | null = null;
+    const popupImage = (imageUrl: string) => {
+      const src = toImgproxyUrl(imageUrl, 'https://img.pplethai.org/unsafe/rs:fit:1000:1000:1/plain/', true);
+      // MapLibre takes HTML rather than a Vue attribute binding.
+      const escaped = src.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+      return `<img src="${escaped}" class="w-full mt-2" />`;
+    };
 
     const createMarkers = () => {
       if (!map) return;
@@ -63,7 +70,7 @@ export default defineComponent({
                 <div class="p-2">
                   <h3 class="font-bold">${item.name}</h3>
                   <p class="text-sm">${item.detail}</p>
-                  ${item.images.length > 0 ? `<img src="https://img.pplethai.org/unsafe/rs:fit:1000:1000:1/plain/${encodeURIComponent(item.images[0])}" class="w-full mt-2" />` : ''}
+                  ${item.images.length > 0 ? popupImage(item.images[0]) : ''}
                 </div>
               `)
           )
@@ -93,7 +100,7 @@ export default defineComponent({
                   <p class="text-sm">${item.full_name} (${item.role})</p>
                   <p class="text-sm">${item.district}, ${item.subdistrict}, ${item.province}</p>
                   ${item.description ? `<p class="text-sm mt-2">${item.description}</p>` : ''}
-                  ${item.images.length > 0 ? `<img src="https://img.pplethai.org/unsafe/rs:fit:1000:1000:1/plain/${encodeURIComponent(item.images[0])}" class="w-full mt-2" />` : ''}
+                  ${item.images.length > 0 ? popupImage(item.images[0]) : ''}
                 </div>
               `)
           )
