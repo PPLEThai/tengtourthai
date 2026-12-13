@@ -52,6 +52,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import type { LocalMPItem } from '@/composables/useLocalData';
+import { toImgproxyUrl } from '@/utils/imgproxyUrl';
 
 const props = withDefaults(
   defineProps<{
@@ -81,7 +82,7 @@ const resolvedImageTarget = computed(() => {
 const profileImageUrl = computed(() => {
   const target = resolvedImageTarget.value;
   if (!target) return '';
-  return `${props.imageServerBase}${encodeURIComponent(target)}`;
+  return toImgproxyUrl(target, props.imageServerBase, true);
 });
 
 const handleImageError = (_e: Event) => {

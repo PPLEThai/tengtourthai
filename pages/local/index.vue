@@ -65,6 +65,7 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue';
 import { useLocalData, type LocalMPItem } from '@/composables/useLocalData';
+import { toImgproxyUrl } from '@/utils/imgproxyUrl';
 
 definePageMeta({ layout: 'mp' })
 
@@ -107,7 +108,7 @@ const IMG_PROXY_PREFIX = 'https://img.pplethai.org/unsafe/rs:fit:300:300:1/plain
 
 const getLocalImageUrl = (img: string) => {
   if (!img?.trim()) return '';
-  return `${IMG_PROXY_PREFIX}${encodeURIComponent(img.trim())}`;
+  return toImgproxyUrl(img.trim(), IMG_PROXY_PREFIX, true);
 };
 
 const handleImageError = (e: Event) => {

@@ -61,6 +61,8 @@
 </template>
 
 <script setup lang="ts">
+import { toImgproxyUrl } from '@/utils/imgproxyUrl';
+
 interface FieldReport {
   created_at?: string;
   date?: string;
@@ -98,7 +100,7 @@ const handleImageClick = (imageUrl: string, locationName?: string) => {
 };
 
 const getLocalImageUrl = (imageUrl: string) => {
-  return `https://img.pplethai.org/unsafe/rs:fit:300:300:1/plain/${encodeURIComponent(imageUrl)}`;
+  return toImgproxyUrl(imageUrl, 'https://img.pplethai.org/unsafe/rs:fit:300:300:1/plain/', true);
 };
 </script>
 
