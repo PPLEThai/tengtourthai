@@ -129,7 +129,6 @@ interface Project {
   เป้าหมายระยะสั้น: string;
   เป้าหมายระยะยาว: string;
   สถานะ: string;
-  แนบไฟล์: string | null;
   จังหวัด: {
     Id: number;
     จังหวัด: string;
@@ -168,9 +167,9 @@ const clearFilter = () => {
 
 const fetchProjects = async () => {
   try {
-    const response = await fetch('https://hackcity.pplethai.org/api/political-project?limit=1000');
-    const data = await response.json();
-    projects.value = data.list;
+    // บันทึกจาก HackCity (เลิกใช้แล้ว) เมื่อ 23 ธ.ค. 2026 แก้ข้อมูลได้ที่ไฟล์นี้โดยตรง
+    const response = await fetch('/data/political-projects.json');
+    projects.value = await response.json();
   } catch (error) {
     console.error('Error fetching projects:', error);
   }
