@@ -199,7 +199,7 @@
 
 <script setup lang="ts">
 import type { PropType } from 'vue';
-import type { KaitomItem } from "@/composables/useKaitomData";
+import type { KaitomItem } from "@/types/kaitom";
 import { ref, computed } from 'vue';
 import { toImgproxyUrl } from '@/utils/imgproxyUrl';
 
