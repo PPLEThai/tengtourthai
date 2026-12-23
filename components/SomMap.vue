@@ -30,7 +30,7 @@
 import { onMounted, onBeforeUnmount, ref, watch, computed, type PropType } from "vue";
 import maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
-import type { KaitomItem } from "@/composables/useKaitomData";
+import type { KaitomItem } from "@/types/kaitom";
 import type { ActMonthlyData } from "@/composables/useActData";
 import { useKaitomStore } from "@/stores/kaitomStore";
 import { useActData } from "@/composables/useActData";

@@ -1,12 +1,14 @@
 import { defineStore } from 'pinia';
 import { ref } from 'vue';
-import type { KaitomItem } from '@/composables/useKaitomData';
+import type { KaitomItem } from '@/types/kaitom';
+
+// บันทึกการเข้าพื้นที่ที่ไม่เป็นส่วนตัว เดือนละไฟล์ Airflow (publish_field_reports_for_ttt) เขียนทุกชั่วโมง
+const FIELD_REPORTS_BASE = 'https://storage.googleapis.com/mp-assistant-bot/reports/somtourthai/field-reports';
 
 export const useKaitomStore = defineStore('kaitom', () => {
     const kaitomData = ref<KaitomItem[]>([]);
     const isLoading = ref(false);
     const error = ref<string | null>(null);
-    const apiKaitomDataUrl = 'https://hackcity.pplethai.org/api/kaitom-fieldwork';
 
     const fetchKaitomDataByMonth = async (month: string) => {
         // ถ้ากำลังโหลดข้อมูลอยู่ ไม่ต้องเรียก API ซ้ำ
@@ -14,20 +16,14 @@ export const useKaitomStore = defineStore('kaitom', () => {
         
         try {
             isLoading.value = true;
-            // แยกปีและเดือนจาก string (เช่น "2025-02")
             const [year, monthStr] = month.split('-');
-            const yearNum = parseInt(year);
-            const monthNum = parseInt(monthStr);
-            
-            // สร้างวันแรกของเดือน
-            const from = `${year}-${monthStr.padStart(2, '0')}-01`;
-            
-            // คำนวณวันสุดท้ายของเดือน
-            const lastDay = new Date(yearNum, monthNum, 0).getDate();
-            const to = `${year}-${monthStr.padStart(2, '0')}-${lastDay}`;
-            
-            const response = await fetch(`${apiKaitomDataUrl}?from=${from}&to=${to}`);
+            const response = await fetch(`${FIELD_REPORTS_BASE}/${year}-${monthStr.padStart(2, '0')}.json`);
 
+            // เดือนที่ไม่มีบันทึกจะไม่มีไฟล์ (GCS ตอบ 404 หรือ 403)
+            if (response.status === 403 || response.status === 404) {
+                kaitomData.value = [];
+                return;
+            }
             if (!response.ok) {
                 throw new Error('Failed to fetch data');
             }
